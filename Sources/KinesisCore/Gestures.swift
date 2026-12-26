@@ -206,6 +206,8 @@ public struct DialRouter: Sendable {
 
 public enum MacAction: String, CaseIterable, Codable, Identifiable, Sendable {
     case none, previousDesktop, nextDesktop, missionControl, dismiss, previousWindow, nextWindow, previousTab, nextTab
+    /// Plain arrows and letters, which PowerPoint, Keynote, PDF viewers, and HTML decks read during a slideshow.
+    case previousSlide, nextSlide, blackScreen, fullScreen
     case playPause, mute, volumeUp, volumeDown, brightnessUp, brightnessDown
     /// Kinesis's own switches, offered in developer mode. They send no shortcut.
     case toggleAirCursor, toggleHandwriting
@@ -223,6 +225,10 @@ public enum MacAction: String, CaseIterable, Codable, Identifiable, Sendable {
         case .nextWindow: "Next window"
         case .previousTab: "Previous tab"
         case .nextTab: "Next tab"
+        case .previousSlide: "Previous slide"
+        case .nextSlide: "Next slide"
+        case .blackScreen: "Black screen (B)"
+        case .fullScreen: "Full screen (F)"
         case .playPause: "Play / pause"
         case .mute: "Mute / unmute"
         case .volumeUp: "Volume up"
@@ -244,6 +250,10 @@ public enum MacAction: String, CaseIterable, Codable, Identifiable, Sendable {
         case .nextWindow: "⌘ `"
         case .previousTab: "⌃ ⇧ ⇥"
         case .nextTab: "⌃ ⇥"
+        case .previousSlide: "←"
+        case .nextSlide: "→"
+        case .blackScreen: "B"
+        case .fullScreen: "F"
         case .playPause: "⏯"
         case .mute: "mute"
         case .volumeUp, .brightnessUp: "+"
@@ -261,6 +271,10 @@ public enum MacAction: String, CaseIterable, Codable, Identifiable, Sendable {
         case .dismiss: 53
         case .previousWindow, .nextWindow: 50
         case .previousTab, .nextTab: 48
+        case .previousSlide: 123
+        case .nextSlide: 124
+        case .blackScreen: 11
+        case .fullScreen: 3
         }
     }
     public var usesCommand: Bool { self == .previousWindow || self == .nextWindow }

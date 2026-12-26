@@ -171,14 +171,41 @@ struct KinesisIconStyle: ButtonStyle {
     }
 }
 
+/// A drawn band: strap, sensor pods along the front, and the compute module.
+/// Drawn rather than photographed, so the artwork is Kinesis's own.
 struct BandArtwork: View {
-    private static let image = Bundle.kinesis.url(forResource: "neural-band", withExtension: "png").flatMap(NSImage.init(contentsOf:))
     var body: some View {
         GeometryReader { geometry in
-            if let image = Self.image {
-                Image(nsImage: image).resizable().scaledToFill()
-                    .frame(width: geometry.size.width, height: geometry.size.height).clipped()
+            let w = min(geometry.size.width, geometry.size.height * 1.55)
+            let ring = CGSize(width: w * 0.74, height: w * 0.4)
+            let strap = w * 0.085
+            let front = LinearGradient(colors: [KinesisStyle.trayStrong, KinesisStyle.secondary, KinesisStyle.trayStrong],
+                                       startPoint: .leading, endPoint: .trailing)
+            ZStack {
+                // The far side of the strap, behind the wrist.
+                Ellipse().trim(from: 0.5, to: 1)
+                    .stroke(KinesisStyle.trayStrong, style: StrokeStyle(lineWidth: strap, lineCap: .butt))
+                    .frame(width: ring.width, height: ring.height)
+                // The near side, facing us.
+                Ellipse().trim(from: 0, to: 0.5)
+                    .stroke(front, style: StrokeStyle(lineWidth: strap, lineCap: .butt))
+                    .frame(width: ring.width, height: ring.height)
+                // Sensor pods follow the near curve.
+                ForEach(0..<7, id: \.self) { index in
+                    let angle = Double.pi * (0.16 + 0.68 * Double(index) / 6)
+                    Capsule().fill(KinesisStyle.ink.opacity(0.55))
+                        .frame(width: strap * 0.28, height: strap * 0.62)
+                        .offset(x: cos(angle) * ring.width / 2, y: sin(angle) * ring.height / 2)
+                }
+                // The compute module on top of the wrist.
+                RoundedRectangle(cornerRadius: w * 0.025, style: .continuous)
+                    .fill(KinesisStyle.ink.opacity(0.85))
+                    .overlay(RoundedRectangle(cornerRadius: w * 0.025, style: .continuous)
+                        .strokeBorder(KinesisStyle.line, lineWidth: 1))
+                    .frame(width: w * 0.2, height: strap * 1.25)
+                    .offset(y: -ring.height / 2)
             }
-        }.accessibilityLabel("Meta Neural Band product image")
+            .frame(width: geometry.size.width, height: geometry.size.height)
+        }.accessibilityLabel("Neural Band illustration")
     }
 }

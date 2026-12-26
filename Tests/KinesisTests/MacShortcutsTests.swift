@@ -37,3 +37,16 @@ import KinesisCore
         #expect(release.data1 == (keyCode << 16) | 0xB00)
     }
 }
+
+@Test @MainActor func slideActionsSendUnmodifiedKeys() throws {
+    for (action, keyCode) in [(MacAction.previousSlide, 123), (.nextSlide, 124), (.blackScreen, 11), (.fullScreen, 3)] {
+        let (down, up) = try MacShortcuts.events(for: action)
+        #expect(down.type == .keyDown)
+        #expect(up.type == .keyUp)
+        for event in [down, up] {
+            let key = try #require(NSEvent(cgEvent: event))
+            #expect(key.keyCode == keyCode)
+            #expect(key.modifierFlags.intersection([.control, .command, .shift, .option]).isEmpty)
+        }
+    }
+}
