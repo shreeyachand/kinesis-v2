@@ -1,0 +1,58 @@
+# Every push to main is tested, built, and published as a release.
+# The in-app update check looks at the latest of these releases.
+name: build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        id: version
+        run: |
+          base=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Packaging/Info.plist)
+          # The patch number counts builds: 0.6.0 in the repo becomes 0.6.<run> here.
+          version="${base%.*}.${GITHUB_RUN_NUMBER}"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $version" Packaging/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" Packaging/Info.plist
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Test
+        run: swift test
+
+      - name: Build
+        # No signing identity on the runner, so the app is signed ad hoc.
+        run: ./scripts/build.sh
+
+      - name: Package
+        run: |
+          ditto -c -k --keepParent dist/Kinesis.app "dist/Kinesis-${{ steps.version.outputs.version }}.zip"
+          (cd dist && shasum -a 256 "Kinesis-${{ steps.version.outputs.version }}.zip" > SHA256SUMS)
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          notes=$(git log -1 --format='%s%n%n%b')
+          gh release create "v$VERSION" \
+            "dist/Kinesis-$VERSION.zip" dist/SHA256SUMS \
+            --title "kinesis-v2 $VERSION" \
+            --target "$GITHUB_SHA" \
+            --notes "$notes
+
+          ---
+          Built automatically from \`main\`. The app is signed ad hoc, not notarized: unzip it, move it to Applications, then right-click › Open the first time. After an update, allow Kinesis again under System Settings › Privacy & Security › Accessibility."

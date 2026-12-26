@@ -50,3 +50,12 @@ import KinesisCore
         }
     }
 }
+
+@Test func updateVersionsCompareNumerically() {
+    #expect(UpdateChecker.isNewer("0.6.10", than: "0.6.9"))
+    #expect(UpdateChecker.isNewer("v0.7.0", than: "0.6.42"))
+    #expect(UpdateChecker.isNewer("1.0", than: "0.9.9"))
+    #expect(!UpdateChecker.isNewer("0.6.0", than: "0.6"))
+    #expect(!UpdateChecker.isNewer("0.5.9", than: "0.6.0"))
+    #expect(!UpdateChecker.isNewer("latest", than: "0.6.0"))
+}

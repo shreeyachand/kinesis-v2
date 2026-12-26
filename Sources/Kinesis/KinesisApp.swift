@@ -27,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.handleCursorKey(event)
         }) { cursorKeyMonitors.append(monitor) }
         model.startAutomatically()
+        UpdateChecker.shared.checkInBackground()
     }
     private func handleCursorKey(_ event: NSEvent) {
         // A mapped thumb swipe can send Escape without disabling the cursor.
@@ -64,6 +65,12 @@ struct KinesisApp: App {
         .defaultSize(width: 980, height: 730)
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentMinSize)
+        .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About Kinesis") { AboutPanel.show() }
+                Button("Check for Updates…") { UpdateChecker.shared.checkAndReport() }
+            }
+        }
         MenuBarExtra {
             BandMenu(model: delegate.model)
         } label: {
@@ -98,6 +105,7 @@ private struct MenuBarLabel: View {
 
 private struct BandMenu: View {
     @ObservedObject var model: BandModel
+    @ObservedObject private var updates = UpdateChecker.shared
     @Environment(\.openWindow) private var openWindow
     var body: some View {
         Text("\(model.bandName.lowercased()) · \(model.phase.lowercased())")
@@ -131,6 +139,11 @@ private struct BandMenu: View {
             #endif
         }
         Divider()
+        if let release = updates.available {
+            Button("update available: \(release.version)…") { NSWorkspace.shared.open(release.page) }
+        }
+        Button("about kinesis") { AboutPanel.show() }
+        Button("check for updates…") { UpdateChecker.shared.checkAndReport() }
         Button("open kinesis") { open() }
         Button("quit kinesis") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }

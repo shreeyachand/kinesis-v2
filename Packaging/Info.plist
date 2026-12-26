@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key><array><string>en</string><string>de</string><string>es</string><string>ru</string><string>zh-Hans</string></array>
     <key>CFBundleIdentifier</key><string>local.callbacked.kinesis</string>
     <key>CFBundleName</key><string>Kinesis</string>
     <key>CFBundleDisplayName</key><string>Kinesis</string>
     <key>CFBundleExecutable</key><string>Kinesis</string>
     <key>CFBundleIconFile</key><string>Kinesis</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>0.5.0</string>
-    <key>CFBundleVersion</key><string>6</string>
+    <key>CFBundleShortVersionString</key><string>0.6.0</string>
+    <key>CFBundleVersion</key><string>7</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSBluetoothAlwaysUsageDescription</key><string>Kinesis connects to your neural band to receive gestures and control your Mac.</string>
