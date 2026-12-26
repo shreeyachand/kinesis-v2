@@ -40,7 +40,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     }
 
     /// Stores the choice for this app only. Strings load at launch, so Kinesis offers to relaunch.
-    static func choose(_ language: AppLanguage) {
+    @MainActor static func choose(_ language: AppLanguage) {
         guard language != current else { return }
         if language == .system {
             UserDefaults.standard.removeObject(forKey: key)
@@ -55,7 +55,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         if alert.runModal() == .alertFirstButtonReturn { relaunch() }
     }
 
-    private static func relaunch() {
+    @MainActor private static func relaunch() {
         let path = Bundle.main.bundlePath
         let task = Process()
         task.executableURL = URL(fileURLWithPath: "/bin/sh")
