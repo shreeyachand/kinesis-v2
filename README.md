@@ -7,6 +7,8 @@
 
 use your meta neural band to control your mac
 
+**website:** https://weisser-dev.github.io/kinesis-v2/
+
 > **kinesis-v2** is an actively maintained continuation of [callbacked/kinesis](https://github.com/callbacked/kinesis), which has been quiet since october 2026.
 > it adds support for newer band firmware and gestures for presentations. not affiliated with or endorsed by meta.
 

@@ -5,6 +5,8 @@ name: build and release
 on:
   push:
     branches: [main]
+    # The website and docs don't change the app.
+    paths-ignore: [site/**, .github/workflows/pages.yml, '**.md']
   workflow_dispatch:
 
 permissions:
