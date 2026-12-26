@@ -253,6 +253,7 @@ public enum MacAction: String, CaseIterable, Codable, Identifiable, Sendable {
     case none, previousDesktop, nextDesktop, missionControl, dismiss, previousWindow, nextWindow, previousTab, nextTab
     /// Plain arrows and letters, which PowerPoint, Keynote, PDF viewers, and HTML decks read during a slideshow.
     case previousSlide, nextSlide, blackScreen, fullScreen
+    case back, forward, scrollUp, scrollDown
     case playPause, mute, volumeUp, volumeDown, brightnessUp, brightnessDown
     /// A shortcut you record for this gesture. The keys live with the gesture, not here.
     case keyboardShortcut
@@ -281,6 +282,10 @@ public enum MacAction: String, CaseIterable, Codable, Identifiable, Sendable {
         case .nextSlide: "Next slide"
         case .blackScreen: "Black screen (B)"
         case .fullScreen: "Full screen (F)"
+        case .back: "Back"
+        case .forward: "Forward"
+        case .scrollUp: "Scroll up"
+        case .scrollDown: "Scroll down"
         case .playPause: "Play / pause"
         case .mute: "Mute / unmute"
         case .volumeUp: "Volume up"
@@ -308,6 +313,10 @@ public enum MacAction: String, CaseIterable, Codable, Identifiable, Sendable {
         case .nextSlide: "→"
         case .blackScreen: "B"
         case .fullScreen: "F"
+        case .back: "⌘ ["
+        case .forward: "⌘ ]"
+        case .scrollUp: "scroll ↑"
+        case .scrollDown: "scroll ↓"
         case .playPause: "⏯"
         case .mute: "mute"
         case .volumeUp, .brightnessUp: "+"
@@ -318,7 +327,7 @@ public enum MacAction: String, CaseIterable, Codable, Identifiable, Sendable {
     public var keyCode: UInt16? {
         switch self {
         case .none, .playPause, .mute, .volumeUp, .volumeDown, .brightnessUp, .brightnessDown,
-             .keyboardShortcut, .holdShortcut, .toggleAirCursor, .toggleHandwriting: nil
+             .keyboardShortcut, .holdShortcut, .toggleAirCursor, .toggleHandwriting, .scrollUp, .scrollDown: nil
         case .previousDesktop: 123
         case .nextDesktop: 124
         case .missionControl: 126
@@ -329,9 +338,13 @@ public enum MacAction: String, CaseIterable, Codable, Identifiable, Sendable {
         case .nextSlide: 124
         case .blackScreen: 11
         case .fullScreen: 3
+        case .back: 33
+        case .forward: 30
         }
     }
-    public var usesCommand: Bool { self == .previousWindow || self == .nextWindow }
+    public var usesCommand: Bool { [.previousWindow, .nextWindow, .back, .forward].contains(self) }
+    /// Scroll actions post wheel events instead of a key press.
+    public var scrollDirection: Int? { self == .scrollUp ? 1 : self == .scrollDown ? -1 : nil }
     public var usesControl: Bool { [.previousDesktop, .nextDesktop, .missionControl, .previousTab, .nextTab].contains(self) }
     public var usesShift: Bool { self == .previousWindow || self == .previousTab }
 }

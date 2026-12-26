@@ -59,3 +59,14 @@ import KinesisCore
     #expect(!UpdateChecker.isNewer("0.5.9", than: "0.6.0"))
     #expect(!UpdateChecker.isNewer("latest", than: "0.6.0"))
 }
+
+@Test @MainActor func backAndForwardSendCommandBrackets() throws {
+    for (action, keyCode) in [(MacAction.back, 33), (.forward, 30)] {
+        let (down, _) = try MacShortcuts.events(for: action)
+        let key = try #require(NSEvent(cgEvent: down))
+        #expect(key.keyCode == keyCode)
+        #expect(key.modifierFlags.intersection([.control, .command, .shift, .option]) == .command)
+    }
+    #expect(MacAction.scrollUp.scrollDirection == 1 && MacAction.scrollDown.scrollDirection == -1)
+    #expect(MacAction.back.scrollDirection == nil)
+}
