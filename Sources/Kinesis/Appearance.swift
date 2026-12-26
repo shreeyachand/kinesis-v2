@@ -27,7 +27,7 @@ struct AppearanceMenu: View {
         Menu {
             ForEach(AppAppearance.allCases) { option in
                 Button { appearance = option } label: {
-                    if appearance == option { Label(option.rawValue, systemImage: "checkmark") }
+                    if appearance == option { Label(L(option.rawValue), systemImage: "checkmark") }
                     else { Text(L(option.rawValue)) }
                 }
             }

@@ -75,7 +75,16 @@ struct OverviewPage: View {
 private struct GestureCaption: View {
     @ObservedObject var model: BandModel
 
+    /// The caption in the current language. A translation comes as one phrase,
+    /// since other languages order the words differently; English keeps its emphasis.
     private var words: (before: String, strong: String, after: String) {
+        let english = englishWords
+        let phrase = english.before + english.strong + english.after
+        let translated = L(phrase)
+        return translated == phrase ? english : ("", translated, "")
+    }
+
+    private var englishWords: (before: String, strong: String, after: String) {
         guard model.live else { return ("waiting for your ", "band", "") }
         if model.dialEngaged { return (model.dialFinger + " pinch + ", "turn", "") }
         switch model.recognizedGesture {
@@ -107,9 +116,9 @@ private struct GestureCaption: View {
             VStack(alignment: .leading, spacing: 9) {
                 // The words swap at once. The glow carries the feedback, so a fast
                 // second gesture never has a half-finished transition to interrupt.
-                (Text(L(words.before)).foregroundStyle(KinesisStyle.secondary).fontWeight(.light)
-                    + Text(L(words.strong)).foregroundStyle(KinesisStyle.ink).fontWeight(.medium)
-                    + Text(L(words.after)).foregroundStyle(KinesisStyle.secondary).fontWeight(.light))
+                (Text(words.before).foregroundStyle(KinesisStyle.secondary).fontWeight(.light)
+                    + Text(words.strong).foregroundStyle(KinesisStyle.ink).fontWeight(.medium)
+                    + Text(words.after).foregroundStyle(KinesisStyle.secondary).fontWeight(.light))
                     .font(.system(size: 28)).tracking(-0.7)
                 if let action {
                     HStack(spacing: 7) {

@@ -436,7 +436,8 @@ final class BandModel: ObservableObject {
         if pendingHand != nil { return "switching hands…" }
         if !live { return "connect your band to choose a hand." }
         if !handConfirmed { return "checking your band’s hand…" }
-        return "\(bandHand.rawValue) hand · confirmed by your band"
+        // Whole sentences, so each language can phrase them.
+        return bandHand == .right ? "right hand · confirmed by your band" : "left hand · confirmed by your band"
     }
 
     /// The band page's two-action model: everything that isn't a usable

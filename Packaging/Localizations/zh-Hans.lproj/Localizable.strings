@@ -10,6 +10,7 @@
 "%llu Hz configured · %llu-bit" = "已配置 %llu Hz · %llu 位";
 "%llu batch gaps · %@" = "%llu 个批次间隙 · %@";
 ")). try again." = ")). 请重试。";
+"1 s of sensor time" = "1 秒传感器时间";
 "A band operation is already running" = "腕带操作正在进行中";
 "A hand that follows your forearm" = "跟随你前臂移动的手";
 "About Kinesis" = "关于 Kinesis";
@@ -35,6 +36,7 @@
 "Black screen (B)" = "黑屏 (B)";
 "Bluetooth is restarting" = "蓝牙正在重新启动";
 "Bluetooth is unsupported on this Mac" = "此 Mac 不支持蓝牙";
+"Brightness" = "亮度";
 "Brightness down" = "调低亮度";
 "Brightness up" = "调高亮度";
 "Calibrating the air cursor · Escape to stop" = "正在校准空中光标 · 按 Escape 停止";
@@ -80,6 +82,16 @@
 "Handwriting" = "手写";
 "Handwriting on / off" = "开启 / 关闭手写";
 "Hold a shortcut while pinching…" = "捏合时按住快捷键…";
+"Index double tap" = "食指轻点两下";
+"Index hold" = "食指按住";
+"Index pinch" = "食指捏合";
+"Index pinch release" = "食指松开捏合";
+"Index release" = "食指松开";
+"Index swipe down" = "食指向下滑动";
+"Index swipe left" = "食指向左滑动";
+"Index swipe right" = "食指向右滑动";
+"Index swipe up" = "食指向上滑动";
+"Index tap" = "食指轻点";
 "Invalid battery level" = "电池电量无效";
 "Invalid charging flag" = "充电标志无效";
 "Keyboard shortcut…" = "键盘快捷键…";
@@ -93,6 +105,16 @@
 "Mac controls" = "Mac 控制";
 "Mac controls are allowed" = "已允许 Mac 控制";
 "Mac is asleep" = "Mac 已进入睡眠";
+"Middle double tap" = "中指轻点两下";
+"Middle hold" = "中指按住";
+"Middle pinch" = "中指捏合";
+"Middle pinch release" = "中指松开捏合";
+"Middle release" = "中指松开";
+"Middle swipe down" = "中指向下滑动";
+"Middle swipe left" = "中指向左滑动";
+"Middle swipe right" = "中指向右滑动";
+"Middle swipe up" = "中指向上滑动";
+"Middle tap" = "中指轻点";
 "Mission Control" = "调度中心";
 "Mute / unmute" = "静音 / 取消静音";
 "Neural Band illustration" = "Neural Band 插图";
@@ -137,10 +159,20 @@
 "This connection does not support band model recording" = "此连接不支持腕带模型记录";
 "This connection does not support band model recovery" = "此连接不支持腕带模型恢复";
 "This device doesn't expose the band input service" = "此设备未提供腕带输入服务";
+"Thumb double tap" = "拇指轻点两下";
+"Thumb hold" = "拇指按住";
+"Thumb pinch" = "拇指捏合";
+"Thumb release" = "拇指松开";
+"Thumb swipe down" = "拇指向下滑动";
+"Thumb swipe left" = "拇指向左滑动";
+"Thumb swipe right" = "拇指向右滑动";
+"Thumb swipe up" = "拇指向上滑动";
+"Thumb tap" = "拇指轻点";
 "Turn Bluetooth on to connect your band" = "请开启蓝牙以连接你的腕带";
 "Unsupported band input channel" = "不支持的腕带输入通道";
 "Updates: " = "更新： ";
 "Version %@ is available: " = "版本 %@ 可用： ";
+"Volume" = "音量";
 "Volume down" = "调低音量";
 "Volume up" = "调高音量";
 "Waiting for a gesture" = "正在等待手势";
@@ -240,6 +272,7 @@
 "couldn’t save the band’s recovery state." = "无法保存腕带的恢复状态。";
 "couldn’t sign in" = "无法登录";
 "counterclockwise" = "逆时针";
+"cursor" = "光标";
 "desktop actions use the Mac’s Control + arrow shortcuts. window and tab actions stay in the current app." = "桌面操作使用 Mac 的 Control + 方向键快捷键。窗口和标签页操作仅作用于当前 App。";
 "developer" = "开发者";
 "developer mode" = "开发者模式";
@@ -263,6 +296,7 @@
 "error" = "错误";
 "esc ends the run" = "按 esc 结束本次运行";
 "establishing trust" = "正在建立信任";
+"even" = "均匀";
 "experimental" = "实验性";
 "factory reset" = "恢复出厂设置";
 "factory reset the band" = "将腕带恢复出厂设置";
@@ -323,6 +357,7 @@
 "language" = "语言";
 "last one, at the bottom" = "最后一个，在底部";
 "left" = "向左";
+"left hand · confirmed by your band" = "左手 · 已由腕带确认";
 "less movement" = "减少移动";
 "let go of the shortcut" = "松开快捷键";
 "lets go of the shortcut" = "松开快捷键";
@@ -331,6 +366,7 @@
 "little moves. your rules." = "小动作，你做主。";
 "live EMG" = "实时 EMG";
 "looking for your band" = "正在查找你的腕带";
+"low battery" = "电量低";
 "macOS couldn't create the cursor movement" = "macOS 无法创建光标移动";
 "macOS couldn't create the keyboard shortcut" = "macOS 无法创建键盘快捷键";
 "macOS couldn't create the media control" = "macOS 无法创建媒体控制";
@@ -381,6 +417,7 @@
 "opening meta’s sign-in…" = "正在打开 Meta 登录页面…";
 "optionally choose the band identity record json" = "可选：选择腕带身份记录 JSON";
 "other modes" = "其他模式";
+"overview" = "概览";
 "pair" = "配对";
 "pair band" = "配对腕带";
 "pair band…" = "配对腕带…";
@@ -416,6 +453,7 @@
 "reading input channel" = "正在读取输入通道";
 "reading the band identity" = "正在读取腕带身份";
 "reading the band." = "正在读取腕带。";
+"readings" = "读数";
 "ready" = "就绪";
 "received an unexpected sample layout. the raw payload can still be recorded." = "收到意外的样本布局。仍可录制原始数据。";
 "receiving input" = "正在接收输入";
@@ -443,6 +481,7 @@
 "resting" = "静止";
 "restore the band’s normal mode before starting another recording." = "请先恢复腕带的正常模式，再开始另一次录制。";
 "right" = "向右";
+"right hand · confirmed by your band" = "右手 · 已由腕带确认";
 "right-click" = "右键单击";
 "run quick setup again" = "再次运行快速设置";
 "run saved" = "运行已保存";
@@ -543,6 +582,7 @@
 "volume follows your audio output, including AirPods. brightness controls your Mac’s display; external displays may not respond. pinch again after changing settings." = "音量跟随你的音频输出，包括 AirPods。亮度控制 Mac 的显示器；外接显示器可能没有响应。更改设置后请再次捏合。";
 "waiting for Bluetooth" = "正在等待蓝牙";
 "waiting for a " = "正在等待 ";
+"waiting for a gesture" = "正在等待手势";
 "waiting for macOS" = "正在等待 macOS";
 "waiting for motion…" = "正在等待运动数据…";
 "waiting for muscle and motion signals…" = "正在等待肌肉和运动信号…";
@@ -550,7 +590,11 @@
 "waiting for the band to confirm…" = "正在等待腕带确认…";
 "waiting for the band's EMG configuration." = "正在等待腕带的 EMG 配置。";
 "waiting for your " = "正在等待你的 ";
+"waiting for your band" = "正在等待你的腕带";
+"weak signal · data arrives late" = "信号弱 · 数据延迟";
 "which wrist is your band on?" = "你的腕带戴在哪只手腕上？";
+"wrist" = "手腕";
+"write" = "书写";
 "write on any surface." = "在任意表面上书写。";
 "write with your band hand" = "用佩戴腕带的手书写";
 "write with your band hand on your desk or another surface." = "用佩戴腕带的手在桌面或其他表面上书写。";

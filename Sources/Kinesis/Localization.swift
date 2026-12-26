@@ -6,12 +6,22 @@ import Foundation
 /// own; this covers the rest. Unknown strings come back unchanged.
 func L(_ string: String) -> String {
     let found = Bundle.main.localizedString(forKey: string, value: string, table: nil)
-    guard found == string, let first = string.first, first.isLowercase else { return found }
-    // Titles such as "Next slide" show lowercased; their key keeps the capital.
-    let capitalized = first.uppercased() + string.dropFirst()
-    let translated = Bundle.main.localizedString(forKey: capitalized, value: capitalized, table: nil)
-    return translated == capitalized ? string : translated.lowercased()
+    guard found == string, string == string.lowercased() else { return found }
+    // Titles such as "Full screen (F)" show lowercased; their key keeps its capitals.
+    return lowercasedTranslations[string]?.lowercased() ?? string
 }
+
+/// Set by render tests, which have no app bundle to read the table from.
+nonisolated(unsafe) var localizationTableOverride: [String: String]?
+
+/// The current language's table keyed by lowercased English, for strings a view lowercases.
+private let lowercasedTranslations: [String: String] = {
+    guard let table = localizationTableOverride ?? Bundle.main.path(forResource: "Localizable", ofType: "strings")
+            .flatMap({ NSDictionary(contentsOfFile: $0) as? [String: String] }) else { return [:] }
+    var index: [String: String] = [:]
+    for (key, value) in table { index[key.lowercased()] = index[key.lowercased()] ?? value }
+    return index
+}()
 
 /// The language Kinesis shows. `system` follows macOS, which is the default.
 enum AppLanguage: String, CaseIterable, Identifiable {

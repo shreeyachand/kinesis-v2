@@ -9,6 +9,7 @@
 "%llu Hz configured · %llu-bit" = "%llu Hz konfiguriert · %llu-Bit";
 "%llu batch gaps · %@" = "%llu Batch-Lücken · %@";
 ")). try again." = ")). versuche es noch einmal.";
+"1 s of sensor time" = "1 s sensorzeit";
 "A band operation is already running" = "Ein Band-Vorgang läuft bereits";
 "A hand that follows your forearm" = "Eine Hand, die deinem Unterarm folgt";
 "About Kinesis" = "Über Kinesis";
@@ -34,6 +35,7 @@
 "Black screen (B)" = "Schwarzer Bildschirm (B)";
 "Bluetooth is restarting" = "Bluetooth wird neu gestartet";
 "Bluetooth is unsupported on this Mac" = "Bluetooth wird auf diesem Mac nicht unterstützt";
+"Brightness" = "Helligkeit";
 "Brightness down" = "Helligkeit verringern";
 "Brightness up" = "Helligkeit erhöhen";
 "Calibrating the air cursor · Escape to stop" = "Air Cursor wird kalibriert · Esc zum Beenden";
@@ -79,6 +81,16 @@
 "Handwriting" = "Handschrift";
 "Handwriting on / off" = "Handschrift an / aus";
 "Hold a shortcut while pinching…" = "Tastenkürzel halten, solange du zusammendrückst…";
+"Index double tap" = "zeigefinger doppeltippen";
+"Index hold" = "zeigefinger halten";
+"Index pinch" = "zeigefinger zusammendrücken";
+"Index pinch release" = "zeigefinger loslassen";
+"Index release" = "zeigefinger loslassen";
+"Index swipe down" = "zeigefinger nach unten wischen";
+"Index swipe left" = "zeigefinger nach links wischen";
+"Index swipe right" = "zeigefinger nach rechts wischen";
+"Index swipe up" = "zeigefinger nach oben wischen";
+"Index tap" = "zeigefinger tippen";
 "Invalid battery level" = "Ungültiger Akkustand";
 "Invalid charging flag" = "Ungültiges Ladekennzeichen";
 "Keyboard shortcut…" = "Tastenkürzel…";
@@ -92,6 +104,16 @@
 "Mac controls" = "Mac-Steuerung";
 "Mac controls are allowed" = "Mac-Steuerung ist erlaubt";
 "Mac is asleep" = "Mac ist im Ruhezustand";
+"Middle double tap" = "mittelfinger doppeltippen";
+"Middle hold" = "mittelfinger halten";
+"Middle pinch" = "mittelfinger zusammendrücken";
+"Middle pinch release" = "mittelfinger loslassen";
+"Middle release" = "mittelfinger loslassen";
+"Middle swipe down" = "mittelfinger nach unten wischen";
+"Middle swipe left" = "mittelfinger nach links wischen";
+"Middle swipe right" = "mittelfinger nach rechts wischen";
+"Middle swipe up" = "mittelfinger nach oben wischen";
+"Middle tap" = "mittelfinger tippen";
 "Mute / unmute" = "Stumm / Ton an";
 "Neural Band illustration" = "Illustration des Neural Band";
 "Newer firmware support by Srihari Rao, reconnect fix by Darcy Brás da Silva." = "Unterstützung für neuere Firmware von Srihari Rao, Reconnect-Fix von Darcy Brás da Silva.";
@@ -135,9 +157,19 @@
 "This connection does not support band model recording" = "Diese Verbindung unterstützt keine Aufzeichnung des Bandmodells";
 "This connection does not support band model recovery" = "Diese Verbindung unterstützt keine Wiederherstellung des Bandmodells";
 "This device doesn't expose the band input service" = "Dieses Gerät stellt den Eingabedienst des Bands nicht bereit";
+"Thumb double tap" = "daumen doppeltippen";
+"Thumb hold" = "daumen halten";
+"Thumb pinch" = "daumen zusammendrücken";
+"Thumb release" = "daumen loslassen";
+"Thumb swipe down" = "daumen nach unten wischen";
+"Thumb swipe left" = "daumen nach links wischen";
+"Thumb swipe right" = "daumen nach rechts wischen";
+"Thumb swipe up" = "daumen nach oben wischen";
+"Thumb tap" = "daumen tippen";
 "Turn Bluetooth on to connect your band" = "Schalte Bluetooth ein, um dein Band zu verbinden";
 "Unsupported band input channel" = "Nicht unterstützter Eingabekanal des Bands";
 "Version %@ is available: " = "Version %@ ist verfügbar: ";
+"Volume" = "Lautstärke";
 "Volume down" = "Leiser";
 "Volume up" = "Lauter";
 "Waiting for a gesture" = "Warten auf eine Geste";
@@ -235,6 +267,7 @@
 "couldn’t save the band’s recovery state." = "der wiederherstellungsstatus des bands konnte nicht gesichert werden.";
 "couldn’t sign in" = "anmeldung fehlgeschlagen";
 "counterclockwise" = "gegen den uhrzeigersinn";
+"cursor" = "zeiger";
 "desktop actions use the Mac’s Control + arrow shortcuts. window and tab actions stay in the current app." = "schreibtisch-aktionen nutzen die Control-Pfeiltasten-shortcuts des Mac. fenster- und tab-aktionen bleiben in der aktuellen app.";
 "developer" = "entwickler";
 "developer mode" = "entwicklermodus";
@@ -258,6 +291,7 @@
 "error" = "fehler";
 "esc ends the run" = "esc beendet den durchlauf";
 "establishing trust" = "vertrauen wird aufgebaut";
+"even" = "gleichmäßig";
 "experimental" = "experimentell";
 "factory reset" = "werksreset";
 "factory reset the band" = "band auf werkseinstellungen zurücksetzen";
@@ -317,6 +351,7 @@
 "language" = "sprache";
 "last one, at the bottom" = "der letzte, ganz unten";
 "left" = "links";
+"left hand · confirmed by your band" = "linke hand · von deinem band bestätigt";
 "less movement" = "weniger bewegung";
 "let go of the shortcut" = "tastenkürzel loslassen";
 "lets go of the shortcut" = "lässt das tastenkürzel los";
@@ -325,6 +360,7 @@
 "little moves. your rules." = "kleine bewegungen. deine regeln.";
 "live EMG" = "live-EMG";
 "looking for your band" = "suche nach deinem band";
+"low battery" = "akku schwach";
 "macOS couldn't create the cursor movement" = "macOS konnte die zeigerbewegung nicht erzeugen";
 "macOS couldn't create the keyboard shortcut" = "macOS konnte den tastaturbefehl nicht erzeugen";
 "macOS couldn't create the media control" = "macOS konnte die mediensteuerung nicht erzeugen";
@@ -374,6 +410,7 @@
 "opening meta’s sign-in…" = "anmeldung bei meta wird geöffnet…";
 "optionally choose the band identity record json" = "wähle optional den json-datensatz der band-identität";
 "other modes" = "andere modi";
+"overview" = "übersicht";
 "pair" = "koppeln";
 "pair band" = "band koppeln";
 "pair band…" = "band koppeln…";
@@ -409,6 +446,7 @@
 "reading input channel" = "eingabekanal wird gelesen";
 "reading the band identity" = "band-identität wird gelesen";
 "reading the band." = "band wird gelesen.";
+"readings" = "messwerte";
 "ready" = "bereit";
 "received an unexpected sample layout. the raw payload can still be recorded." = "unerwartetes sample-layout empfangen. die rohdaten können weiterhin aufgezeichnet werden.";
 "receiving input" = "eingabe wird empfangen";
@@ -436,6 +474,7 @@
 "resting" = "ruhend";
 "restore the band’s normal mode before starting another recording." = "stelle den normalen modus des bands wieder her, bevor du eine weitere aufzeichnung startest.";
 "right" = "rechts";
+"right hand · confirmed by your band" = "rechte hand · von deinem band bestätigt";
 "right-click" = "rechtsklick";
 "run quick setup again" = "schnelleinrichtung erneut ausführen";
 "run saved" = "durchlauf gesichert";
@@ -535,6 +574,7 @@
 "volume follows your audio output, including AirPods. brightness controls your Mac’s display; external displays may not respond. pinch again after changing settings." = "die lautstärke folgt deiner audioausgabe, auch bei AirPods. die helligkeit steuert das display deines Mac; externe displays reagieren eventuell nicht. drücke nach dem ändern der einstellungen erneut zusammen.";
 "waiting for Bluetooth" = "warten auf bluetooth";
 "waiting for a " = "warten auf ";
+"waiting for a gesture" = "warten auf eine geste";
 "waiting for macOS" = "warten auf macOS";
 "waiting for motion…" = "warten auf bewegung…";
 "waiting for muscle and motion signals…" = "warten auf muskel- und bewegungssignale…";
@@ -542,7 +582,11 @@
 "waiting for the band to confirm…" = "warten auf bestätigung durch das band…";
 "waiting for the band's EMG configuration." = "warten auf die EMG-konfiguration des bands.";
 "waiting for your " = "warten auf ";
+"waiting for your band" = "warten auf dein band";
+"weak signal · data arrives late" = "schwaches signal · daten kommen verspätet";
 "which wrist is your band on?" = "an welchem handgelenk trägst du dein band?";
+"wrist" = "handgelenk";
+"write" = "schreiben";
 "write on any surface." = "schreibe auf jeder oberfläche.";
 "write with your band hand" = "schreibe mit deiner band-hand";
 "write with your band hand on your desk or another surface." = "schreibe mit deiner band-hand auf deinem schreibtisch oder einer anderen oberfläche.";

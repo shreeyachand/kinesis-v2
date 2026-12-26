@@ -112,7 +112,7 @@ struct MainView: View {
 struct ErrorNote: View {
     let text: String
     var body: some View {
-        Label(text, systemImage: "exclamationmark.circle")
+        Label(L(text), systemImage: "exclamationmark.circle")
             .font(KinesisType.caption).foregroundStyle(KinesisStyle.warning)
             .textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
     }

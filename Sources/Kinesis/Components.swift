@@ -163,13 +163,13 @@ struct PillMenu<Value: Hashable>: View {
                 Button {
                     select(option.value)
                 } label: {
-                    if option.value == selection { Label(option.title, systemImage: "checkmark") }
+                    if option.value == selection { Label(L(option.title), systemImage: "checkmark") }
                     else { Text(L(option.title)) }
                 }
             }
         } label: {
             HStack(spacing: 10) {
-                Text(options.first { $0.value == selection }?.title ?? "")
+                Text(L(options.first { $0.value == selection }?.title ?? ""))
                     .font(KinesisType.label).lineLimit(1)
                 Rectangle().fill(KinesisStyle.line).frame(width: 0.75, height: 13)
                 Image(systemName: "chevron.up.chevron.down").font(.system(size: 8, weight: .semibold))

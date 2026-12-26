@@ -12,6 +12,7 @@
 "%llu Hz configured · %llu-bit" = "%llu Hz настроено · %llu бит";
 "%llu batch gaps · %@" = "пропусков пакетов: %llu · %@";
 ")). try again." = ")). попробуй снова.";
+"1 s of sensor time" = "1 с времени датчика";
 "A band operation is already running" = "Операция с браслетом уже выполняется";
 "A hand that follows your forearm" = "Рука, которая следует за твоим предплечьем";
 "About Kinesis" = "О Kinesis";
@@ -37,6 +38,7 @@
 "Black screen (B)" = "Чёрный экран (B)";
 "Bluetooth is restarting" = "Bluetooth перезапускается";
 "Bluetooth is unsupported on this Mac" = "Bluetooth не поддерживается на этом Mac";
+"Brightness" = "Яркость";
 "Brightness down" = "Яркость меньше";
 "Brightness up" = "Яркость больше";
 "Calibrating the air cursor · Escape to stop" = "Калибровка воздушного курсора · Escape для остановки";
@@ -82,6 +84,16 @@
 "Handwriting" = "Рукописный ввод";
 "Handwriting on / off" = "Рукописный ввод вкл. / выкл.";
 "Hold a shortcut while pinching…" = "Удерживать сочетание клавиш во время щипка…";
+"Index double tap" = "двойное касание указательным";
+"Index hold" = "удержание указательным";
+"Index pinch" = "щипок указательным";
+"Index pinch release" = "отпускание щипка указательным";
+"Index release" = "отпускание указательным";
+"Index swipe down" = "свайп вниз указательным";
+"Index swipe left" = "свайп влево указательным";
+"Index swipe right" = "свайп вправо указательным";
+"Index swipe up" = "свайп вверх указательным";
+"Index tap" = "касание указательным";
 "Invalid battery level" = "Неверный уровень заряда";
 "Invalid charging flag" = "Неверный признак зарядки";
 "Keyboard shortcut…" = "Сочетание клавиш…";
@@ -94,6 +106,16 @@
 "Mac controls" = "Управление Mac";
 "Mac controls are allowed" = "Управление Mac разрешено";
 "Mac is asleep" = "Mac в режиме сна";
+"Middle double tap" = "двойное касание средним";
+"Middle hold" = "удержание средним";
+"Middle pinch" = "щипок средним";
+"Middle pinch release" = "отпускание щипка средним";
+"Middle release" = "отпускание средним";
+"Middle swipe down" = "свайп вниз средним";
+"Middle swipe left" = "свайп влево средним";
+"Middle swipe right" = "свайп вправо средним";
+"Middle swipe up" = "свайп вверх средним";
+"Middle tap" = "касание средним";
 "Mute / unmute" = "Звук вкл. / выкл.";
 "Neural Band illustration" = "Иллюстрация Neural Band";
 "Newer firmware support by Srihari Rao, reconnect fix by Darcy Brás da Silva." = "Поддержка новой прошивки — Srihari Rao, исправление переподключения — Darcy Brás da Silva.";
@@ -137,10 +159,20 @@
 "This connection does not support band model recording" = "Это подключение не поддерживает запись модели браслета";
 "This connection does not support band model recovery" = "Это подключение не поддерживает восстановление модели браслета";
 "This device doesn't expose the band input service" = "Это устройство не предоставляет службу ввода браслета";
+"Thumb double tap" = "двойное касание большим пальцем";
+"Thumb hold" = "удержание большим пальцем";
+"Thumb pinch" = "щипок большим пальцем";
+"Thumb release" = "отпускание большим пальцем";
+"Thumb swipe down" = "свайп вниз большим пальцем";
+"Thumb swipe left" = "свайп влево большим пальцем";
+"Thumb swipe right" = "свайп вправо большим пальцем";
+"Thumb swipe up" = "свайп вверх большим пальцем";
+"Thumb tap" = "касание большим пальцем";
 "Turn Bluetooth on to connect your band" = "Включи Bluetooth, чтобы подключить браслет";
 "Unsupported band input channel" = "Неподдерживаемый канал ввода браслета";
 "Updates: " = "Обновления: ";
 "Version %@ is available: " = "Доступна версия %@: ";
+"Volume" = "Громкость";
 "Volume down" = "Громкость меньше";
 "Volume up" = "Громкость больше";
 "Waiting for a gesture" = "Ожидание жеста";
@@ -240,6 +272,7 @@
 "couldn’t save the band’s recovery state." = "не удалось сохранить состояние восстановления браслета.";
 "couldn’t sign in" = "не удалось войти";
 "counterclockwise" = "против часовой стрелки";
+"cursor" = "курсор";
 "desktop actions use the Mac’s Control + arrow shortcuts. window and tab actions stay in the current app." = "действия с рабочими столами используют сочетания Control + стрелки на Mac. действия с окнами и вкладками остаются в текущем приложении.";
 "developer" = "разработчик";
 "developer mode" = "режим разработчика";
@@ -263,6 +296,7 @@
 "error" = "ошибка";
 "esc ends the run" = "esc завершает запуск";
 "establishing trust" = "устанавливаем доверие";
+"even" = "равномерно";
 "experimental" = "экспериментально";
 "factory reset" = "сброс до заводских настроек";
 "factory reset the band" = "сбросить браслет до заводских настроек";
@@ -323,6 +357,7 @@
 "language" = "язык";
 "last one, at the bottom" = "последний, внизу";
 "left" = "влево";
+"left hand · confirmed by your band" = "левая рука · подтверждено браслетом";
 "less movement" = "меньше движения";
 "let go of the shortcut" = "отпустить сочетание";
 "lets go of the shortcut" = "отпускает сочетание";
@@ -330,6 +365,7 @@
 "lift your finger. relax and return to the start." = "подними палец. расслабься и вернись в начало.";
 "little moves. your rules." = "маленькие движения. твои правила.";
 "looking for your band" = "ищем твой браслет";
+"low battery" = "низкий заряд";
 "macOS couldn't create the cursor movement" = "macOS не смогла создать движение курсора";
 "macOS couldn't create the keyboard shortcut" = "macOS не смогла создать сочетание клавиш";
 "macOS couldn't create the media control" = "macOS не смогла создать управление медиа";
@@ -380,6 +416,7 @@
 "opening meta’s sign-in…" = "открываем вход через meta…";
 "optionally choose the band identity record json" = "по желанию выбери JSON записи идентификатора браслета";
 "other modes" = "другие режимы";
+"overview" = "обзор";
 "pair" = "сопрячь";
 "pair band" = "сопрячь браслет";
 "pair band…" = "сопрячь браслет…";
@@ -415,6 +452,7 @@
 "reading input channel" = "читаем входной канал";
 "reading the band identity" = "читаем идентификатор браслета";
 "reading the band." = "читаем браслет.";
+"readings" = "показания";
 "ready" = "готово";
 "received an unexpected sample layout. the raw payload can still be recorded." = "получена неожиданная раскладка сэмплов. сырые данные всё равно можно записать.";
 "receiving input" = "получаем ввод";
@@ -442,6 +480,7 @@
 "resting" = "в покое";
 "restore the band’s normal mode before starting another recording." = "восстанови обычный режим браслета, прежде чем начинать новую запись.";
 "right" = "вправо";
+"right hand · confirmed by your band" = "правая рука · подтверждено браслетом";
 "right-click" = "правый клик";
 "run quick setup again" = "запустить быструю настройку снова";
 "run saved" = "заход сохранён";
@@ -542,6 +581,7 @@
 "volume follows your audio output, including AirPods. brightness controls your Mac’s display; external displays may not respond. pinch again after changing settings." = "громкость следует за твоим аудиовыходом, включая AirPods. яркость управляет дисплеем Mac; внешние дисплеи могут не реагировать. сделай щипок снова после смены настроек.";
 "waiting for Bluetooth" = "ожидание Bluetooth";
 "waiting for a " = "ожидание: ";
+"waiting for a gesture" = "ожидание жеста";
 "waiting for macOS" = "ожидание macOS";
 "waiting for motion…" = "ожидание движения…";
 "waiting for muscle and motion signals…" = "ожидание сигналов мышц и движения…";
@@ -549,7 +589,11 @@
 "waiting for the band to confirm…" = "ждём подтверждения от браслета…";
 "waiting for the band's EMG configuration." = "ожидание настройки EMG на браслете.";
 "waiting for your " = "ожидание: ";
+"waiting for your band" = "ожидание браслета";
+"weak signal · data arrives late" = "слабый сигнал · данные приходят с задержкой";
 "which wrist is your band on?" = "на какой руке твой браслет?";
+"wrist" = "запястье";
+"write" = "письмо";
 "write on any surface." = "пиши на любой поверхности.";
 "write with your band hand" = "пиши рукой с браслетом";
 "write with your band hand on your desk or another surface." = "пиши рукой с браслетом на столе или другой поверхности.";

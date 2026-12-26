@@ -46,11 +46,42 @@ private struct AllowedControls: MacControls {
     func deleteSession() { saved = nil }
 }
 
+/// Serves translations from Packaging/Localizations to every bundle lookup, so a
+/// render shows a language without an app bundle. KINESIS_RENDER_LANG picks it.
+private enum RenderLanguage {
+    nonisolated(unsafe) static var table: [String: String] = [:]
+    static func install(_ language: String) {
+        let path = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Packaging/Localizations/\(language).lproj/Localizable.strings").path
+        table = NSDictionary(contentsOfFile: path) as? [String: String] ?? [:]
+        localizationTableOverride = table
+        guard let original = class_getInstanceMethod(Bundle.self, #selector(Bundle.localizedString(forKey:value:table:))),
+              let replacement = class_getInstanceMethod(Bundle.self, #selector(Bundle.renderLocalizedString(forKey:value:table:))) else { return }
+        method_exchangeImplementations(original, replacement)
+        // SwiftUI's literal keys ask with an explicit list of localizations.
+        let withLocalizations = NSSelectorFromString("localizedStringForKey:value:table:localizations:")
+        if let original = class_getInstanceMethod(Bundle.self, withLocalizations),
+           let replacement = class_getInstanceMethod(Bundle.self, #selector(Bundle.renderLocalizedString(forKey:value:table:localizations:))) {
+            method_exchangeImplementations(original, replacement)
+        }
+    }
+}
+
+extension Bundle {
+    @objc fileprivate func renderLocalizedString(forKey key: String, value: String?, table: String?) -> String {
+        RenderLanguage.table[key] ?? renderLocalizedString(forKey: key, value: value, table: table)
+    }
+    @objc fileprivate func renderLocalizedString(forKey key: String, value: String?, table: String?, localizations: [String]) -> String {
+        RenderLanguage.table[key] ?? renderLocalizedString(forKey: key, value: value, table: table, localizations: localizations)
+    }
+}
+
 /// Draws the whole window in its main states, light and dark. It runs only
 /// when KINESIS_RENDER_DIR names a directory. SceneKit and menus draw as
 /// placeholders offscreen; everything else is what the app shows.
 @Test @MainActor func windowStatesRenderForReview() throws {
     guard let directory = ProcessInfo.processInfo.environment["KINESIS_RENDER_DIR"] else { return }
+    if let language = ProcessInfo.processInfo.environment["KINESIS_RENDER_LANG"] { RenderLanguage.install(language) }
     let band = "render-\(UUID().uuidString)"
     defer { BandIdentity.delete(for: band) }
 
