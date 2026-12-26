@@ -116,7 +116,7 @@ struct WritePage: View {
                         .disabled(recording.phase == .restoring || (!on && !canStart))
                 }
                 if let status {
-                    Text(status).font(KinesisType.caption).foregroundStyle(KinesisStyle.secondary)
+                    Text(L(status)).font(KinesisType.caption).foregroundStyle(KinesisStyle.secondary)
                         .transition(.opacity)
                 }
             }.reveal(1)

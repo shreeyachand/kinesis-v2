@@ -50,10 +50,10 @@ struct PairingFlowView: View {
                     .foregroundStyle(KinesisStyle.secondary).padding(.bottom, 12)
             }
             PairStepper(state: state).padding(.bottom, centered ? 26 : 20)
-            Text(headline).font(.system(size: centered ? 36 : 24)).tracking(centered ? -1.4 : -0.7)
+            Text(L(headline)).font(.system(size: centered ? 36 : 24)).tracking(centered ? -1.4 : -0.7)
                 .foregroundStyle(state.needsSystemPairing ? KinesisStyle.accent : KinesisStyle.ink)
                 .multilineTextAlignment(centered ? .center : .leading).contentTransition(.opacity)
-            Text(state.detail).font(.system(size: centered ? 14 : 13.5))
+            Text(L(state.detail)).font(.system(size: centered ? 14 : 13.5))
                 .foregroundStyle(state.failed != nil && state.holdHint != .insist ? KinesisStyle.warning : KinesisStyle.secondary)
                 .lineSpacing(centered ? 5 : 4).multilineTextAlignment(centered ? .center : .leading)
                 .fixedSize(horizontal: false, vertical: true).frame(maxWidth: centered ? 460 : nil)
@@ -71,7 +71,7 @@ struct PairingFlowView: View {
                                 Image(systemName: state.failed == nil ? "dot.radiowaves.left.and.right" : "arrow.clockwise")
                                     .font(.system(size: 11))
                             }
-                            Text(state.buttonTitle)
+                            Text(L(state.buttonTitle))
                         }
                     }.buttonStyle(KinesisButtonStyle(prominent: true)).disabled(!state.buttonEnabled)
                     if state.working {
@@ -101,7 +101,7 @@ struct GuideLink: View {
     var body: some View {
         Button { NSWorkspace.shared.open(url) } label: {
             HStack(spacing: 5) {
-                Text(title)
+                Text(L(title))
                 Image(systemName: "arrow.up.right").font(.system(size: 9, weight: .medium))
             }
         }.buttonStyle(.plain).font(.system(size: 12)).foregroundStyle(KinesisStyle.secondary)
@@ -117,7 +117,7 @@ private struct PairStepper: View {
             ForEach(PairStep.allCases) { step in
                 HStack(spacing: 7) {
                     StepDot(mark: mark(step))
-                    Text(step.title).font(.system(size: 11, weight: .medium))
+                    Text(L(step.title)).font(.system(size: 11, weight: .medium))
                         .foregroundStyle(mark(step) == .upcoming ? KinesisStyle.secondary.opacity(0.7) : KinesisStyle.ink)
                 }
                 if step != PairStep.allCases.last {

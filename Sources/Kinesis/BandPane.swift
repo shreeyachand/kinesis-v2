@@ -114,7 +114,7 @@ struct BandPane: View {
             PulseDot(color: model.live ? KinesisStyle.green
                         : model.inTransit ? KinesisStyle.accent : KinesisStyle.secondary.opacity(0.55),
                      pulsing: model.inTransit)
-            Text(stateText).font(KinesisType.micro)
+            Text(L(stateText)).font(KinesisType.micro)
                 .foregroundStyle(model.inTransit ? KinesisStyle.accent : KinesisStyle.secondary)
                 .contentTransition(.opacity)
         }
@@ -162,7 +162,7 @@ struct BandPane: View {
                     } else if let symbol = action.symbol {
                         Image(systemName: symbol).font(.system(size: 10, weight: .semibold))
                     }
-                    Text(action == .pair && model.pairFailure != nil ? model.pairing.buttonTitle : action.title)
+                    Text(L(action == .pair && model.pairFailure != nil ? model.pairing.buttonTitle : action.title))
                         .contentTransition(.opacity)
                 }
             }
@@ -229,7 +229,7 @@ private struct PaneNotice: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: symbol).font(.system(size: 11, weight: .medium)).foregroundStyle(tint)
-            Text(text).font(KinesisType.micro).foregroundStyle(KinesisStyle.ink.opacity(0.9))
+            Text(L(text)).font(KinesisType.micro).foregroundStyle(KinesisStyle.ink.opacity(0.9))
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 13).padding(.vertical, 6).frame(minHeight: 30, alignment: .center)

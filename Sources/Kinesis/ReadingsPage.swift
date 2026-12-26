@@ -137,7 +137,7 @@ private struct EMGTraceView: View {
     }
 
     private func emptyLabel(_ text: String) -> some View {
-        Text(text).font(KinesisType.caption).foregroundStyle(KinesisStyle.secondary)
+        Text(L(text)).font(KinesisType.caption).foregroundStyle(KinesisStyle.secondary)
             .multilineTextAlignment(.center).padding(16).background(KinesisStyle.paper.opacity(0.94), in: RoundedRectangle(cornerRadius: 8))
     }
 }

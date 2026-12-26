@@ -15,6 +15,11 @@ use your meta neural band to control your mac
 - **newer band firmware**: pairing and connecting on firmware with l2cap psm 129 and airshield scheme 26, from [callbacked/kinesis#13](https://github.com/callbacked/kinesis/pull/13) by [@hariDasu](https://github.com/hariDasu) (ported from band-core, mit)
 - **reconnect after a missing link status**: no more "missing protobuf integer" after a successful claim, from [callbacked/kinesis#15](https://github.com/callbacked/kinesis/pull/15) by [@dardevelin](https://github.com/dardevelin)
 - **presentation actions**: next slide (→), previous slide (←), black screen (b), and full screen (f). they send plain keys, so they work in powerpoint, keynote, pdf viewers and html decks. browser tabs were already there (previous / next tab)
+- **recorded keyboard shortcuts and push-to-talk**: put any shortcut on a gesture, hold a shortcut for as long as you pinch, a release action for the middle hold, and a pinch tab where each finger pinches or turns like a dial, from [darushimo/kinesis](https://github.com/darushimo/kinesis) by shimo
+- **handwriting on renumbered firmware**: the band's model settings are found by name instead of fixed ids, from [matthewnau/kinesis](https://github.com/matthewnau/kinesis) by matthew nau (fixes callbacked/kinesis#10, not yet verified on every firmware)
+- **back, forward, scroll up and scroll down** actions, from [bedej/kinesis](https://github.com/bedej/kinesis) by bede jordan
+- **five languages**: english, deutsch, español, русский and 中文. kinesis follows your mac's language, or pick one under **band › language**
+- **update check**: about kinesis and the menu bar show when a newer release is out. every push to `main` is tested, built and published as a [release](https://github.com/weisser-dev/kinesis-v2/releases)
 - **builds on newer macos**: the build script checks each architecture on its own, which newer `lipo` requires
 - **own band artwork**: the meta product photo is replaced by a drawn illustration, so everything in the repo is under the mit license
 
@@ -38,7 +43,7 @@ some things may act quirky or not work at all, if that is the case i would love 
 
 if this mac was paired with the band before, forget it under system settings › bluetooth too. an old entry there can cause pairing issues
 
-there is no v2 release yet, so [build it](#build-it) yourself. needs macos 14+ and a neural band. works on apple silicon and intel. the original [kinesis release](https://github.com/callbacked/kinesis/releases/latest) does not pair with newer band firmware.
+download the latest [kinesis-v2 release](https://github.com/weisser-dev/kinesis-v2/releases/latest), unzip it and move kinesis to applications. the build is signed ad hoc, not notarized, so right-click › open it the first time, and allow it again under accessibility after an update. or [build it](#build-it) yourself. needs macos 14+ and a neural band. works on apple silicon and intel. the original [kinesis release](https://github.com/callbacked/kinesis/releases/latest) does not pair with newer band firmware.
 
 set your band in pairing mode, hit pair band, and sign in with meta once. allow bluetooth + accessibility when prompted, and accept the bluetooth pairing request from macos. enable controls and you're in.
 
@@ -65,7 +70,7 @@ under **gestures**, map swipe left / right to previous / next slide, and a tap o
 
 ## credits
 
-kinesis was created by [callbacked](https://github.com/callbacked) and alex. newer firmware support by [srihari rao](https://github.com/hariDasu), reconnect fix by [darcy brás da silva](https://github.com/dardevelin). the hand model is mit licensed by amazon, see `Sources/Kinesis/Resources/Hand-LICENSE.txt`.
+kinesis was created by [callbacked](https://github.com/callbacked) and alex. kinesis-v2 is continued by [weisser-dev](https://github.com/weisser-dev). newer firmware support by [srihari rao](https://github.com/hariDasu), reconnect fix by [darcy brás da silva](https://github.com/dardevelin), shortcuts and pinch modes by [shimo](https://github.com/darushimo), handwriting settings lookup by [matthew nau](https://github.com/matthewnau), navigation and scroll actions by [bede jordan](https://github.com/bedej). the hand model is mit licensed by amazon, see `Sources/Kinesis/Resources/Hand-LICENSE.txt`.
 
 ## license
 

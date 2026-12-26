@@ -360,7 +360,7 @@ struct ShortcutRecorder: View {
                 HStack(spacing: 8) {
                     Image(systemName: "keyboard").font(.system(size: 11))
                         .foregroundStyle(capture.recording ? KinesisStyle.accent : KinesisStyle.secondary)
-                    Text(text).font(KinesisType.label).lineLimit(1)
+                    Text(L(text)).font(KinesisType.label).lineLimit(1)
                         .foregroundStyle(capture.recording || shortcut == nil ? KinesisStyle.secondary : KinesisStyle.ink)
                 }
                 .padding(.horizontal, 14).padding(.vertical, 8)

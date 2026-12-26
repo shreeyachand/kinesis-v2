@@ -57,8 +57,8 @@ struct MetaLoginView: View {
             Image(systemName: symbol).font(.system(size: 17, weight: .light)).frame(width: 24)
                 .foregroundStyle(KinesisStyle.secondary)
             VStack(alignment: .leading, spacing: 5) {
-                Text(title).font(.system(size: 13, weight: .medium))
-                Text(detail).font(.system(size: 12)).foregroundStyle(KinesisStyle.secondary)
+                Text(L(title)).font(.system(size: 13, weight: .medium))
+                Text(L(detail)).font(.system(size: 12)).foregroundStyle(KinesisStyle.secondary)
                     .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -102,7 +102,7 @@ struct MetaLoginView: View {
     private func waiting(_ text: String) -> some View {
         VStack(spacing: 14) {
             if error == nil { ProgressView().controlSize(.regular) }
-            Text(text).font(.system(size: 12)).foregroundStyle(KinesisStyle.secondary)
+            Text(L(text)).font(.system(size: 12)).foregroundStyle(KinesisStyle.secondary)
         }
     }
 

@@ -37,6 +37,8 @@ mkdir -p "$staged_app/Contents/MacOS" "$staged_app/Contents/Resources"
 cp "$binary_dir/Kinesis" "$staged_app/Contents/MacOS/Kinesis"
 cp -R "$binary_dir/Kinesis_Kinesis.bundle" "$staged_app/Contents/Resources/"
 cp Packaging/Info.plist "$staged_app/Contents/Info.plist"
+# Translations live in the app itself, where SwiftUI and Bundle.main look for them.
+cp -R Packaging/Localizations/*.lproj "$staged_app/Contents/Resources/"
 # A dev build keeps the bundle ID, so it shares settings and the band's pairing,
 # and shows as "Kinesis Dev" in Spotlight and the menu bar.
 if [ "${KINESIS_DEV:-}" = 1 ]; then

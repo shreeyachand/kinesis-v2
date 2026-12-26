@@ -108,7 +108,7 @@ private struct BandMenu: View {
     @ObservedObject private var updates = UpdateChecker.shared
     @Environment(\.openWindow) private var openWindow
     var body: some View {
-        Text("\(model.bandName.lowercased()) · \(model.phase.lowercased())")
+        Text(verbatim: "\(model.bandName.lowercased()) · \(L(model.phase).lowercased())")
         if let battery = model.battery {
             Text(model.chargeState.isCharging ? "battery \(battery)% · charging" : "battery \(battery)%")
         }
@@ -118,11 +118,11 @@ private struct BandMenu: View {
         case .pair:
             Button("pair band…") { open() }
         case .pairing, .connecting, .disconnecting:
-            Button(model.nextAction.title) {}.disabled(true)
+            Button(L(model.nextAction.title)) {}.disabled(true)
         case .connect:
             Button("connect") { model.connect() }
         case .enableControls, .pauseControls:
-            Button(model.nextAction.title) { model.toggleControls() }.disabled(model.showingSetup)
+            Button(L(model.nextAction.title)) { model.toggleControls() }.disabled(model.showingSetup)
         }
         if model.live || model.wantsConnection {
             Button("disconnect") { model.disconnect() }

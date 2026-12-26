@@ -38,8 +38,8 @@ struct SetupView: View {
                     PairBandControl(model: model, layout: .centered, idleHeadline: "your mac. in good hands.")
                 } else {
                     VStack(spacing: 12) {
-                        Text(headline).font(.system(size: 36)).tracking(-1.4).multilineTextAlignment(.center)
-                        Text(detail).font(.system(size: 14)).foregroundStyle(KinesisStyle.secondary)
+                        Text(L(headline)).font(.system(size: 36)).tracking(-1.4).multilineTextAlignment(.center)
+                        Text(L(detail)).font(.system(size: 14)).foregroundStyle(KinesisStyle.secondary)
                             .lineSpacing(5).multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true).frame(maxWidth: 470)
                         controls.padding(.top, 14)
@@ -239,7 +239,7 @@ struct SetupView: View {
                          selection: model.pendingHand ?? model.bandHand,
                          select: { model.selectHand($0) }, label: "Band hand")
                     .disabled(!model.canChangeHand)
-                Text(model.handSettingStatus).font(KinesisType.caption).foregroundStyle(KinesisStyle.secondary)
+                Text(L(model.handSettingStatus)).font(KinesisType.caption).foregroundStyle(KinesisStyle.secondary)
                     .contentTransition(.opacity)
             }
         case 1:
@@ -293,9 +293,9 @@ struct SetupView: View {
         VStack(spacing: 0) {
             HStack(spacing: 14) {
                 Image(systemName: symbol).font(.system(size: 14)).frame(width: 22).foregroundStyle(KinesisStyle.secondary)
-                Text(title).font(.system(size: 15))
+                Text(L(title)).font(.system(size: 15))
                 Spacer()
-                Text(detail).font(KinesisType.body).foregroundStyle(KinesisStyle.secondary)
+                Text(L(detail)).font(KinesisType.body).foregroundStyle(KinesisStyle.secondary)
             }.padding(.vertical, 14)
             if !last { Rectangle().fill(KinesisStyle.line).frame(height: 1) }
         }

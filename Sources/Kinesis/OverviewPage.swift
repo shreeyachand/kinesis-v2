@@ -107,14 +107,14 @@ private struct GestureCaption: View {
             VStack(alignment: .leading, spacing: 9) {
                 // The words swap at once. The glow carries the feedback, so a fast
                 // second gesture never has a half-finished transition to interrupt.
-                (Text(words.before).foregroundStyle(KinesisStyle.secondary).fontWeight(.light)
-                    + Text(words.strong).foregroundStyle(KinesisStyle.ink).fontWeight(.medium)
-                    + Text(words.after).foregroundStyle(KinesisStyle.secondary).fontWeight(.light))
+                (Text(L(words.before)).foregroundStyle(KinesisStyle.secondary).fontWeight(.light)
+                    + Text(L(words.strong)).foregroundStyle(KinesisStyle.ink).fontWeight(.medium)
+                    + Text(L(words.after)).foregroundStyle(KinesisStyle.secondary).fontWeight(.light))
                     .font(.system(size: 28)).tracking(-0.7)
                 if let action {
                     HStack(spacing: 7) {
                         Image(systemName: "arrow.turn.down.right").font(.system(size: 10, weight: .semibold))
-                        Text(model.controlsEnabled ? action : "paused · " + action)
+                        Text(model.controlsEnabled ? L(action) : L("paused") + " · " + L(action))
                     }
                     .font(KinesisType.label)
                     .foregroundStyle(model.controlsEnabled && action != "unassigned" ? KinesisStyle.accent : KinesisStyle.secondary)
@@ -187,12 +187,12 @@ private struct GestureMap: View {
                                     .foregroundStyle(KinesisStyle.secondary)
                                     .overlay(Image(systemName: entry.symbol).font(.system(size: 12))
                                         .foregroundStyle(KinesisStyle.accent).opacity(glow))
-                                Text(entry.gesture).font(KinesisType.body)
+                                Text(L(entry.gesture)).font(KinesisType.body)
                                 Spacer(minLength: 8)
-                                Text(entry.action).font(KinesisType.caption).lineLimit(1)
+                                Text(L(entry.action)).font(KinesisType.caption).lineLimit(1)
                                     .foregroundStyle(KinesisStyle.secondary.opacity(entry.assigned ? 1 : 0.6))
                                     .overlay(alignment: .trailing) {
-                                        Text(entry.action).font(KinesisType.caption).lineLimit(1)
+                                        Text(L(entry.action)).font(KinesisType.caption).lineLimit(1)
                                             .foregroundStyle(KinesisStyle.accent).opacity(glow)
                                     }
                             }

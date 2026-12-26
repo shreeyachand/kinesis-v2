@@ -30,7 +30,7 @@ struct CursorPage: View {
                     .disabled(!model.airCursorEnabled && !model.canUseAirCursor)
             }
             if let status {
-                Text(status).font(KinesisType.caption).foregroundStyle(KinesisStyle.secondary)
+                Text(L(status)).font(KinesisType.caption).foregroundStyle(KinesisStyle.secondary)
             }
             ArmMirror(model: model)
 
@@ -136,7 +136,7 @@ private struct Lever<Control: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text(title).font(KinesisType.body)
+                Text(L(title)).font(KinesisType.body)
                 if changed {
                     Button("reset", action: reset).buttonStyle(.plain)
                         .font(KinesisType.caption).foregroundStyle(KinesisStyle.accent)
@@ -146,9 +146,9 @@ private struct Lever<Control: View>: View {
             }
             control
             HStack {
-                Text(slower)
+                Text(L(slower))
                 Spacer()
-                Text(faster)
+                Text(L(faster))
             }
             .font(KinesisType.micro).foregroundStyle(KinesisStyle.secondary)
         }

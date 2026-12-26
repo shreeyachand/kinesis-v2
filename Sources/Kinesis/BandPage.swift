@@ -34,6 +34,11 @@ struct BandPage: View {
                     }
                 }
                 PermissionRow(model: model)
+                OpenRow(title: "language",
+                        detail: "kinesis follows your Mac’s language unless you pick one here.") {
+                    PillMenu(options: AppLanguage.allCases.map { Choice($0, $0.title) },
+                             selection: AppLanguage.current, select: { AppLanguage.choose($0) }, label: "Language")
+                }
             }.reveal(2)
             if !model.selectedAddress.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
@@ -123,8 +128,8 @@ struct FactoryResetReminder: View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text("\(number)").font(KinesisType.label).monospacedDigit().foregroundStyle(KinesisStyle.secondary)
             VStack(alignment: .leading, spacing: 5) {
-                Text(title).font(KinesisType.lead)
-                Text(detail).font(KinesisType.body).foregroundStyle(KinesisStyle.secondary).lineSpacing(4)
+                Text(L(title)).font(KinesisType.lead)
+                Text(L(detail)).font(KinesisType.body).foregroundStyle(KinesisStyle.secondary).lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
                 link.padding(.top, 3)
             }

@@ -126,7 +126,7 @@ struct PillTray<Value: Hashable>: View {
                     guard !chosen else { return }
                     withAnimation(reduceMotion ? nil : KinesisMotion.select) { select(option.value) }
                 } label: {
-                    Text(option.title).font(KinesisType.label)
+                    Text(L(option.title)).font(KinesisType.label)
                         .foregroundStyle(chosen ? KinesisStyle.ink : KinesisStyle.secondary)
                         .padding(.horizontal, 17).padding(.vertical, 7)
                         .background {
@@ -164,7 +164,7 @@ struct PillMenu<Value: Hashable>: View {
                     select(option.value)
                 } label: {
                     if option.value == selection { Label(option.title, systemImage: "checkmark") }
-                    else { Text(option.title) }
+                    else { Text(L(option.title)) }
                 }
             }
         } label: {
@@ -278,7 +278,7 @@ struct TextTabs<Value: Hashable>: View {
                 Button {
                     withAnimation(reduceMotion ? nil : KinesisMotion.select) { selection = option.value }
                 } label: {
-                    Text(option.title).font(.system(size: 15, weight: .medium))
+                    Text(L(option.title)).font(.system(size: 15, weight: .medium))
                         .tracking(-0.2)
                         .foregroundStyle(chosen || hovered == option.value ? KinesisStyle.ink : KinesisStyle.secondary)
                         .opacity(chosen || hovered != option.value ? 1 : 0.8)
@@ -318,7 +318,7 @@ struct Readout: View {
                         .foregroundStyle(KinesisStyle.green).transition(.opacity)
                 }
             }.foregroundStyle(KinesisStyle.ink.opacity(0.92))
-            Text(label).font(KinesisType.micro).foregroundStyle(KinesisStyle.secondary.opacity(0.85))
+            Text(L(label)).font(KinesisType.micro).foregroundStyle(KinesisStyle.secondary.opacity(0.85))
         }.accessibilityElement(children: .combine)
     }
 }
@@ -367,7 +367,7 @@ struct Flash<Content: View>: View {
 struct SectionLabel: View {
     let text: String
     var body: some View {
-        Text(text).font(KinesisType.micro).tracking(0.3).foregroundStyle(KinesisStyle.secondary)
+        Text(L(text)).font(KinesisType.micro).tracking(0.3).foregroundStyle(KinesisStyle.secondary)
             .accessibilityAddTraits(.isHeader)
     }
 }
@@ -393,10 +393,10 @@ struct OpenRow<Control: View>: View {
                     .overlay(Image(systemName: symbol).font(.system(size: 14)).foregroundStyle(KinesisStyle.accent).opacity(glow))
             }
             VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.system(size: 15)).foregroundStyle(KinesisStyle.ink)
-                    .overlay(alignment: .leading) { Text(title).font(.system(size: 15)).foregroundStyle(KinesisStyle.accent).opacity(glow) }
+                Text(L(title)).font(.system(size: 15)).foregroundStyle(KinesisStyle.ink)
+                    .overlay(alignment: .leading) { Text(L(title)).font(.system(size: 15)).foregroundStyle(KinesisStyle.accent).opacity(glow) }
                 if let detail {
-                    Text(detail).font(.system(size: 12.5)).foregroundStyle(KinesisStyle.secondary)
+                    Text(L(detail)).font(.system(size: 12.5)).foregroundStyle(KinesisStyle.secondary)
                         .fixedSize(horizontal: false, vertical: true).contentTransition(.opacity)
                 }
             }
